@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Srinivasa Portfolio Web
 
-## Getting Started
+A modern, high-performance developer portfolio website for **Kumbha Srinivasa Rao**, built with Next.js App Router, React 19, TypeScript, Framer Motion, and Tailwind CSS v4.
 
-First, run the development server:
+- **GitHub Repository**: [https://github.com/Srinivasrao422/srinivasa-portfolio](https://github.com/Srinivasrao422/srinivasa-portfolio)
+- **Live Production URL**: [https://srinivasa-portfolio.vercel.app](https://srinivasa-portfolio.vercel.app)
 
+---
+
+## 🛠️ Technology Stack
+
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **UI Library**: [React 19](https://react.dev/)
+- **Language**: [TypeScript 5](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Deployment**: [Vercel](https://vercel.com/)
+
+---
+
+## ✨ Features & Pages
+
+- **Home (`/`)**: Hero section, skills overview, featured projects, and quick contact action.
+- **About (`/about`)**: Personal background, education, and career aspirations.
+- **Projects (`/projects`)**: Full catalog with category filtering (*Full Stack, Android, Machine Learning, Python Applications*).
+- **Project Details (`/projects/[id]`)**: Dedicated static/SSG pages for all 8 featured projects with tech stack, feature lists, status, and limitations.
+- **Experience (`/experience`)**: Timeline of internships, coursework, and skill development programs.
+- **Education (`/education`)**: B.Tech CSE, Intermediate, and SSC academic details.
+- **Certifications (`/certifications`)**: List of verified NPTEL and Skill Wallet certifications.
+- **Resume (`/resume`)**: Interactive page featuring inline PDF preview and direct download of `Kumbha_Srinivasa_Rao_Resume.pdf`.
+- **Contact (`/contact`)**: Email, phone, location, GitHub, and LinkedIn contact affordances.
+- **SEO & Metadata**: Dynamic OpenGraph tags, sitemap (`/sitemap.xml`), and robots configuration (`/robots.txt`).
+
+---
+
+## 🚀 Local Development Setup
+
+### Prerequisites
+- Node.js 20.x or higher
+- npm 10.x or higher
+
+### Installation & Server
 ```bash
+# Clone the repository
+git clone https://github.com/Srinivasrao422/srinivasa-portfolio.git
+cd srinivasa-portfolio
+
+# Install clean dependencies
+npm ci
+
+# Start local development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## ⚙️ Environment Variables
+
+Copy `.env.example` to `.env.local` for local environment configuration:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://srinivasa-portfolio.vercel.app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🧪 Verification & Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Typecheck TypeScript files
+npx tsc --noEmit
 
-## Learn More
+# Run ESLint validation
+npm run lint
 
-To learn more about Next.js, take a look at the following resources:
+# Create production build
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🌐 Production Deployment (Vercel)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Connect GitHub Repository**: Link `Srinivasrao422/srinivasa-portfolio` to Vercel.
+2. **Framework Preset**: Next.js
+3. **Build Command**: `npm run build`
+4. **Install Command**: `npm ci`
+5. **Environment Variable**: Set `NEXT_PUBLIC_SITE_URL` to `https://srinivasa-portfolio.vercel.app`.
+6. **Automatic Deployments**: Any push to the `main` branch automatically triggers a fresh production build and deployment on Vercel.
