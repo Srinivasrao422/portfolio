@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "Experience", href: "/experience" },
   { label: "Education", href: "/education" },
   { label: "Certifications", href: "/certifications" },
+  { label: "Documents", href: "/documents" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];

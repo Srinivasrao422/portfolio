@@ -60,8 +60,13 @@ export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
+  period?: string;
+  duration?: string;
+  completionDate?: string;
+  score?: string;
   description?: string;
   certificateUrl?: string;
+  imageSrc?: string;
 }
 
 export interface SkillCategoryGroup {
@@ -70,16 +75,55 @@ export interface SkillCategoryGroup {
   items: string[];
 }
 
+export interface TechnologyItem {
+  name: string;
+  category: "Frontend" | "Backend" | "Databases" | "Android" | "AI/ML" | "Tools";
+  roleLabel: string;
+  description?: string;
+  relatedProjectIds?: string[];
+}
+
+export const TECHNOLOGIES: TechnologyItem[] = [
+  { name: "React", category: "Frontend", roleLabel: "Frontend", relatedProjectIds: ["rentigo", "smart-police-complaint", "emergency-dispatch-system", "smart-coworking-space", "nova-cart"] },
+  { name: "Next.js", category: "Frontend", roleLabel: "Framework", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "TypeScript", category: "Frontend", roleLabel: "Language", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "JavaScript", category: "Frontend", roleLabel: "Language" },
+  { name: "Tailwind CSS", category: "Frontend", roleLabel: "Styling", relatedProjectIds: ["nova-cart"] },
+  { name: "HTML5", category: "Frontend", roleLabel: "Markup" },
+  { name: "CSS3", category: "Frontend", roleLabel: "Styling" },
+  { name: "Node.js", category: "Backend", roleLabel: "Backend", relatedProjectIds: ["rentigo", "smart-police-complaint", "emergency-dispatch-system", "nova-cart"] },
+  { name: "Express.js", category: "Backend", roleLabel: "Backend Framework", relatedProjectIds: ["emergency-dispatch-system"] },
+  { name: "NestJS", category: "Backend", roleLabel: "Backend Framework", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "PostgreSQL", category: "Databases", roleLabel: "Database", relatedProjectIds: ["ai-saas-marketplace", "smart-coworking-space"] },
+  { name: "MongoDB", category: "Databases", roleLabel: "Database" },
+  { name: "Supabase", category: "Databases", roleLabel: "Backend / Database", relatedProjectIds: ["smart-police-complaint", "smart-apartment-complaint"] },
+  { name: "Redis", category: "Databases", roleLabel: "Database", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "SQLite", category: "Databases", roleLabel: "Database" },
+  { name: "Prisma", category: "Databases", roleLabel: "ORM", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "Kotlin", category: "Android", roleLabel: "Android", relatedProjectIds: ["sheru-pocket"] },
+  { name: "Jetpack Compose", category: "Android", roleLabel: "Android UI", relatedProjectIds: ["sheru-pocket"] },
+  { name: "Android Studio", category: "Android", roleLabel: "IDE", relatedProjectIds: ["sheru-pocket", "nexa-remote"] },
+  { name: "Python", category: "AI/ML", roleLabel: "Language", relatedProjectIds: ["ai-emi-planner", "ai-poultry-disease-detection", "nexa-remote"] },
+  { name: "Machine Learning", category: "AI/ML", roleLabel: "AI / ML", relatedProjectIds: ["ai-poultry-disease-detection"] },
+  { name: "YOLOv8", category: "AI/ML", roleLabel: "Computer Vision", relatedProjectIds: ["ai-poultry-disease-detection"] },
+  { name: "Streamlit", category: "AI/ML", roleLabel: "Data Apps", relatedProjectIds: ["ai-emi-planner"] },
+  { name: "Git", category: "Tools", roleLabel: "Version Control" },
+  { name: "GitHub", category: "Tools", roleLabel: "Version Control" },
+  { name: "Docker", category: "Tools", roleLabel: "DevOps", relatedProjectIds: ["ai-saas-marketplace"] },
+  { name: "VS Code", category: "Tools", roleLabel: "IDE" },
+  { name: "Vercel", category: "Tools", roleLabel: "Deployment" },
+];
+
 export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
   {
     id: "programming",
     name: "Programming",
-    items: ["Python", "Java", "C", "JavaScript", "Kotlin", "TypeScript (Foundational)"],
+    items: ["Python", "Java", "C", "JavaScript", "Kotlin", "TypeScript"],
   },
   {
     id: "frontend",
     name: "Frontend",
-    items: ["HTML5", "CSS3", "React", "Next.js"],
+    items: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS"],
   },
   {
     id: "backend",
@@ -89,12 +133,12 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
   {
     id: "databases",
     name: "Databases",
-    items: ["PostgreSQL", "MongoDB", "Supabase", "SQLite", "Prisma"],
+    items: ["PostgreSQL", "MongoDB", "Supabase", "SQLite", "Prisma", "Redis"],
   },
   {
     id: "android",
     name: "Android",
-    items: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM"],
+    items: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM", "StateFlow"],
   },
   {
     id: "ai-ml",
@@ -103,8 +147,8 @@ export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
   },
   {
     id: "tools",
-    name: "Tools",
-    items: ["Git", "GitHub", "VS Code", "Android Studio", "Docker"],
+    name: "Tools & Deployment",
+    items: ["Git", "GitHub", "VS Code", "Android Studio", "Docker", "Vercel"],
   },
 ];
 
@@ -193,7 +237,7 @@ export const PROJECTS: Project[] = [
     name: "RentiGo — Vehicle Rental Management System",
     category: "Full Stack",
     shortDescription:
-      "A vehicle rental management platform focused on fleet administration, booking workflows, and operational dashboards.",
+      "A vehicle rental platform for browsing available vehicles, managing bookings, and handling rental operations.",
     description:
       "A vehicle rental management platform focused on fleet administration, booking workflows, and operational dashboards.",
     techStack: ["React", "Node.js", "REST APIs"],
@@ -204,9 +248,10 @@ export const PROJECTS: Project[] = [
       "Reporting and analytics",
       "API integration",
     ],
-    status: "Development project",
+    status: "Deployed Project",
     limitations:
       "Advanced features such as live payments, KYC, AI pricing, GPS tracking, and loyalty systems are planned or reviewed but not verified as completed.",
+    liveDemoUrl: "https://rentigo-orpin.vercel.app/",
     featured: true,
   },
   {
@@ -214,7 +259,7 @@ export const PROJECTS: Project[] = [
     name: "Smart Police Complaint Management System",
     category: "Full Stack",
     shortDescription:
-      "A complaint management application with registration, case tracking, status updates, administrative dashboards, and notification workflows.",
+      "A web application for submitting complaints, tracking their progress, and managing case updates through role-based dashboards.",
     description:
       "A complaint management application with registration, case tracking, status updates, administrative dashboards, and notification workflows.",
     techStack: ["React", "Node.js", "Supabase"],
@@ -225,8 +270,9 @@ export const PROJECTS: Project[] = [
       "Management dashboards",
       "Notification workflows",
     ],
-    status: "Project",
+    status: "Deployed Project",
     limitations: "Designed for institutional demo and complaint management workflows.",
+    liveDemoUrl: "https://smart-police-complaint-assistant-au.vercel.app/",
     featured: false,
   },
   {
@@ -275,7 +321,7 @@ export const PROJECTS: Project[] = [
     name: "Nexa Remote — Remote PC Control",
     category: "Android",
     shortDescription:
-      "A mobile-to-PC remote control application supporting input controls and device interaction.",
+      "A remote-control project connecting mobile and desktop workflows for convenient device interaction.",
     description:
       "A mobile-to-PC remote control application supporting input controls and device interaction.",
     techStack: ["Android", "Python", "Networking"],
@@ -285,9 +331,10 @@ export const PROJECTS: Project[] = [
       "Screen streaming",
       "Device pairing and quick controls",
     ],
-    status: "Project",
+    status: "Deployed Project",
     limitations:
       "Designed for local network interaction; no production security guarantees or internet relay.",
+    liveDemoUrl: "https://nexa-remote.vercel.app/",
     featured: false,
   },
   {
@@ -307,6 +354,66 @@ export const PROJECTS: Project[] = [
     status: "Project",
     limitations: "Educational and experimental model; no clinical or veterinary validation claimed.",
     featured: true,
+  },
+  {
+    id: "emergency-dispatch-system",
+    name: "Emergency Dispatch System",
+    category: "Full Stack",
+    shortDescription:
+      "A web application for organizing emergency requests and coordinating dispatch and response workflows.",
+    description:
+      "A web application for organizing emergency requests and coordinating dispatch and response workflows.",
+    techStack: ["React", "Node.js", "Express.js", "REST APIs"],
+    features: [
+      "Emergency request submission",
+      "Dispatch status management",
+      "Response workflow tracking",
+      "Responder coordination",
+    ],
+    status: "Deployed Project",
+    limitations: "Demonstration workflow for emergency dispatch and resource allocation.",
+    liveDemoUrl: "https://emergency-dispatch-system-topaz.vercel.app/",
+    featured: false,
+  },
+  {
+    id: "smart-coworking-space",
+    name: "Smart Coworking Space",
+    category: "Full Stack",
+    shortDescription:
+      "A workspace management platform for exploring shared spaces and organizing reservations.",
+    description:
+      "A workspace management platform for exploring shared spaces and organizing reservations.",
+    techStack: ["React", "Node.js", "REST APIs", "PostgreSQL"],
+    features: [
+      "Workspace catalog browsing",
+      "Desk and room reservations",
+      "Availability scheduling",
+      "Member reservation management",
+    ],
+    status: "Deployed Project",
+    limitations: "Designed for coworking desk booking and room reservation administration.",
+    liveDemoUrl: "https://smart-coworking-space.vercel.app/",
+    featured: false,
+  },
+  {
+    id: "nova-cart",
+    name: "Nova Cart",
+    category: "Full Stack",
+    shortDescription:
+      "An e-commerce web application focused on product discovery, catalog browsing, and a straightforward shopping experience.",
+    description:
+      "An e-commerce web application focused on product discovery, catalog browsing, and a straightforward shopping experience.",
+    techStack: ["React", "Node.js", "REST APIs", "Tailwind CSS"],
+    features: [
+      "Product catalog browsing",
+      "Category filtering",
+      "Shopping cart workflows",
+      "Order checkout foundation",
+    ],
+    status: "Deployed Project",
+    limitations: "Demonstration e-commerce store with catalog navigation and cart management.",
+    liveDemoUrl: "https://nova-cart-1.vercel.app/",
+    featured: false,
   },
 ];
 
@@ -373,13 +480,38 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: "nptel-hci",
-    title: "Human Computer Interaction",
-    issuer: "NPTEL",
+    id: "nptel-iiot",
+    title: "Introduction to Industry 4.0 and Industrial Internet of Things",
+    issuer: "NPTEL / IIT Kharagpur",
+    period: "July–October 2026",
+    duration: "12 weeks",
+    score: "Consolidated Score: 50%",
+    description:
+      "12-week NPTEL course on Industrial Internet of Things, cyber-physical systems, and Industry 4.0 standards.",
   },
   {
-    id: "skill-wallet-cert",
-    title: "Skill Development",
-    issuer: "Skill Wallet",
+    id: "smartbridge-ai-bfsi",
+    title: "AI Specialist BFSI — Virtual Internship",
+    issuer: "SmartBridge Educational Services / APSCHE",
+    completionDate: "August 7, 2026",
+    duration: "2 months / 120 hours",
+    description:
+      "Virtual internship focused on AI specialization applications in Banking, Financial Services, and Insurance.",
+  },
+  {
+    id: "aws-prompt-engineering",
+    title: "Foundations of Prompt Engineering",
+    issuer: "AWS Training & Certification",
+    completionDate: "November 10, 2026",
+    description:
+      "AWS course on foundational prompt engineering techniques, LLM interaction patterns, and generative AI practices.",
+  },
+  {
+    id: "apssdc-quantum",
+    title: "Quantum Computing",
+    issuer: "APSSDC (Andhra Pradesh State Skill Development Corporation)",
+    period: "February 16–20, 2026",
+    description:
+      "Skill development program on quantum computing concepts, qubits, and quantum circuit foundations.",
   },
 ];
