@@ -10,7 +10,42 @@ interface MotionWrapperProps extends HTMLMotionProps<"div"> {
   className?: string;
 }
 
+// Ease curve matching premium tech agencies
+const EASE_PRESET = [0.215, 0.61, 0.355, 1] as const;
+
+/**
+ * Fade in animation for initial page load elements.
+ */
 export function MotionFadeIn({
+  children,
+  delay = 0,
+  duration = 0.4,
+  className,
+  ...props
+}: MotionWrapperProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration, delay, ease: EASE_PRESET }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Scroll-triggered one-time section reveal.
+ */
+export function MotionScrollReveal({
   children,
   delay = 0,
   duration = 0.45,
@@ -25,9 +60,10 @@ export function MotionFadeIn({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration, delay, ease: EASE_PRESET }}
       className={className}
       {...props}
     >
@@ -36,13 +72,18 @@ export function MotionFadeIn({
   );
 }
 
+/**
+ * Container for staggered child entrances.
+ */
 export function MotionStaggerContainer({
   children,
   className,
+  staggerDelay = 0.08,
   ...props
 }: {
   children: React.ReactNode;
   className?: string;
+  staggerDelay?: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -53,13 +94,14 @@ export function MotionStaggerContainer({
   return (
     <motion.div
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-40px" }}
       variants={{
         hidden: { opacity: 0 },
         visible: {
           opacity: 1,
           transition: {
-            staggerChildren: 0.08,
+            staggerChildren: staggerDelay,
           },
         },
       }}
@@ -71,6 +113,9 @@ export function MotionStaggerContainer({
   );
 }
 
+/**
+ * Child item inside MotionStaggerContainer.
+ */
 export function MotionStaggerItem({
   children,
   className,
@@ -87,8 +132,12 @@ export function MotionStaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.35 } },
+        hidden: { opacity: 0, y: 14 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.38, ease: EASE_PRESET },
+        },
       }}
       className={className}
     >
