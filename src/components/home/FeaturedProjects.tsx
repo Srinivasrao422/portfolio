@@ -26,7 +26,7 @@ export function FeaturedProjects() {
           />
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors group self-start md:self-end"
+            className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-sky-400 hover:text-sky-300 transition-colors group self-start md:self-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md py-1"
           >
             <span>View All 8 Projects</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -42,7 +42,7 @@ export function FeaturedProjects() {
         </MotionStaggerContainer>
 
         <div className="mt-12 text-center">
-          <Button href="/projects" variant="outline" size="lg">
+          <Button href="/projects" variant="outline" size="lg" className="min-h-[44px]">
             <span>Explore Complete Projects Archive (8)</span>
             <ArrowUpRight className="w-4 h-4" />
           </Button>
@@ -54,23 +54,28 @@ export function FeaturedProjects() {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card className="flex flex-col justify-between h-full group border-[#1e293b] hover:border-[#334155] bg-[#121824]">
+    <Card className="flex flex-col justify-between h-full group border-[#1e293b] hover:border-[#334155] bg-[#121824] p-6 sm:p-7">
       <div className="space-y-4">
         {/* Header Badges */}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <Badge variant="accent">{project.category}</Badge>
-          <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-full border text-slate-300 bg-slate-900/70 border-slate-700/70">
-            <Clock className="w-3 h-3 text-[#a9bed5]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border text-slate-200 bg-slate-900/90 border-slate-700/80">
+            <Clock className="w-3.5 h-3.5 text-sky-400" />
             {project.status}
           </span>
         </div>
 
         {/* Title */}
         <div className="space-y-2">
-          <h3 className="text-xl font-semibold text-gray-100 group-hover:text-sky-300 transition-colors">
-            <Link href={`/projects/${project.id}`}>{project.name}</Link>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#f3f1ec] group-hover:text-sky-300 transition-colors leading-snug">
+            <Link
+              href={`/projects/${project.id}`}
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
+            >
+              {project.name}
+            </Link>
           </h3>
-          <p className="text-sm text-slate-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
             {project.shortDescription}
           </p>
         </div>
@@ -80,7 +85,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-2 py-0.5 text-xs font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded"
+              className="px-2.5 py-1 text-xs font-mono text-slate-200 bg-slate-900/90 border border-slate-700/80 rounded-md"
             >
               {tech}
             </span>
@@ -88,15 +93,16 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Highlights */}
-        <div className="pt-3 space-y-1.5 border-t border-slate-800/60 text-xs text-slate-400">
-          <div className="font-medium text-slate-300 flex items-center gap-1.5">
-            <Code2 className="w-3.5 h-3.5 text-sky-400" />
+        <div className="pt-3 space-y-2 border-t border-slate-800/80 text-xs sm:text-sm text-slate-300">
+          <div className="font-semibold text-slate-200 flex items-center gap-1.5 uppercase tracking-wider text-xs">
+            <Code2 className="w-4 h-4 text-sky-400" />
             <span>Key Features:</span>
           </div>
-          <ul className="list-disc list-inside space-y-1 text-slate-400 pl-1">
+          <ul className="space-y-1 text-slate-300 pl-1">
             {project.features.slice(0, 2).map((feat, idx) => (
-              <li key={idx} className="truncate">
-                {feat}
+              <li key={idx} className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
+                <span className="truncate">{feat}</span>
               </li>
             ))}
           </ul>
@@ -104,29 +110,31 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       {/* Footer Links */}
-      <div className="pt-5 mt-6 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs">
+      <div className="pt-5 mt-6 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs sm:text-sm">
         <div className="flex items-center gap-3">
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md py-1"
             >
-              <Github className="w-3.5 h-3.5" />
+              <Github className="w-4 h-4 text-slate-400" />
               <span>Repository</span>
             </a>
           ) : (
-            <span className="text-slate-500 font-mono">Local / Verified Scope</span>
+            <span className="text-slate-400 font-mono text-xs">
+              Local / Verified Scope
+            </span>
           )}
         </div>
 
         <Link
           href={`/projects/${project.id}`}
-          className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-medium transition-colors"
+          className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md py-1"
         >
           <span>View Details</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight className="w-4 h-4" />
         </Link>
       </div>
     </Card>

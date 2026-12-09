@@ -20,23 +20,23 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-50 disabled:pointer-events-none";
+    "inline-flex items-center justify-center font-semibold rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
   const variantStyles = {
     primary:
-      "bg-slate-100 text-slate-900 hover:bg-white border border-slate-200/20",
+      "bg-slate-100 text-slate-900 hover:bg-white border border-slate-200/20 shadow-sm",
     secondary:
-      "bg-slate-800/90 text-slate-200 hover:bg-slate-700/90 border border-slate-700/60",
+      "bg-slate-800/90 text-slate-100 hover:bg-slate-700/90 border border-slate-700/80",
     outline:
-      "bg-transparent text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 hover:bg-slate-800/40",
+      "bg-transparent text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500 hover:bg-slate-800/50",
     ghost:
-      "bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/50",
+      "bg-transparent text-slate-300 hover:text-slate-100 hover:bg-slate-800/50",
   };
 
   const sizeStyles = {
-    sm: "px-3 py-1.5 text-xs gap-1.5",
-    md: "px-4 py-2.5 text-sm gap-2",
-    lg: "px-6 py-3.5 text-base gap-2.5",
+    sm: "px-3.5 py-2 text-xs min-h-[38px] gap-1.5",
+    md: "px-4.5 py-2.5 text-sm min-h-[44px] gap-2",
+    lg: "px-6 py-3 text-base min-h-[48px] gap-2.5",
   };
 
   const combinedClasses = cn(baseStyles, variantStyles[variant], sizeStyles[size], className);

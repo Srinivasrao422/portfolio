@@ -66,18 +66,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth scroll-pt-24">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b0f17] text-[#f3f1ec] min-h-screen flex flex-col selection:bg-sky-500/20 selection:text-sky-200`}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-100 focus:text-slate-900 focus:text-sm focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-100 focus:text-slate-900 focus:text-sm focus:font-medium focus:ring-2 focus:ring-sky-400"
         >
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content" className="flex-grow">{children}</main>
+        <main id="main-content" className="flex-grow">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
