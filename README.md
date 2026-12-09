@@ -2,7 +2,7 @@
 
 A modern, high-performance developer portfolio website for **Kumbha Srinivasa Rao**, built with Next.js App Router, React 19, TypeScript, Framer Motion, and Tailwind CSS v4.
 
-- **GitHub Repository**: [https://github.com/Srinivasrao422/srinivasa-portfolio](https://github.com/Srinivasrao422/srinivasa-portfolio)
+- **GitHub Repository**: [https://github.com/Srinivasrao422/portfolio](https://github.com/Srinivasrao422/portfolio)
 - **Live Production URL**: [https://srinivasa-portfolio.vercel.app](https://srinivasa-portfolio.vercel.app)
 
 ---
@@ -21,7 +21,7 @@ A modern, high-performance developer portfolio website for **Kumbha Srinivasa Ra
 
 ## ✨ Features & Pages
 
-- **Home (`/`)**: Hero section, skills overview, featured projects, and quick contact action.
+- **Home (`/`)**: Hero section, SR monogram branding, skills overview, featured projects, and quick contact action.
 - **About (`/about`)**: Personal background, education, and career aspirations.
 - **Projects (`/projects`)**: Full catalog with category filtering (*Full Stack, Android, Machine Learning, Python Applications*).
 - **Project Details (`/projects/[id]`)**: Dedicated static/SSG pages for all 8 featured projects with tech stack, feature lists, status, and limitations.
@@ -30,7 +30,7 @@ A modern, high-performance developer portfolio website for **Kumbha Srinivasa Ra
 - **Certifications (`/certifications`)**: List of verified NPTEL and Skill Wallet certifications.
 - **Resume (`/resume`)**: Interactive page featuring inline PDF preview and direct download of `Kumbha_Srinivasa_Rao_Resume.pdf`.
 - **Contact (`/contact`)**: Email, phone, location, GitHub, and LinkedIn contact affordances.
-- **SEO & Metadata**: Dynamic OpenGraph tags, sitemap (`/sitemap.xml`), and robots configuration (`/robots.txt`).
+- **SEO & Metadata**: Dynamic OpenGraph tags, SVG favicon (`/icon.svg`), sitemap (`/sitemap.xml`), and robots configuration (`/robots.txt`).
 
 ---
 
@@ -43,8 +43,8 @@ A modern, high-performance developer portfolio website for **Kumbha Srinivasa Ra
 ### Installation & Server
 ```bash
 # Clone the repository
-git clone https://github.com/Srinivasrao422/srinivasa-portfolio.git
-cd srinivasa-portfolio
+git clone https://github.com/Srinivasrao422/portfolio.git
+cd portfolio
 
 # Install clean dependencies
 npm ci
@@ -83,7 +83,7 @@ npm run build
 
 ## 🌐 Production Deployment (Vercel)
 
-1. **Connect GitHub Repository**: Link `Srinivasrao422/srinivasa-portfolio` to Vercel.
+1. **Connect GitHub Repository**: Link `Srinivasrao422/portfolio` to Vercel.
 2. **Framework Preset**: Next.js
 3. **Build Command**: `npm run build`
 4. **Install Command**: `npm ci`

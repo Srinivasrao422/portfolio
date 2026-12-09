@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://srinivasa-portfolio.vercel.app";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -14,8 +16,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://srinivasa-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://srinivasa-portfolio.vercel.app",
+    url: siteUrl,
     title: "Kumbha Srinivasa Rao | Software Developer",
     description: PERSONAL_INFO.description,
     siteName: "Kumbha Srinivasa Rao Portfolio",
@@ -49,6 +49,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kumbha Srinivasa Rao | Software Developer",
     description: PERSONAL_INFO.description,
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
   },
   robots: {
     index: true,

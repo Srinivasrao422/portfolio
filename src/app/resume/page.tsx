@@ -44,7 +44,7 @@ export default function ResumePage() {
               <a
                 href="/resume.pdf"
                 download="Kumbha_Srinivasa_Rao_Resume.pdf"
-                className="inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 px-4 py-2.5 text-sm gap-2 bg-slate-100 text-slate-900 hover:bg-white border border-slate-200/20 shadow-sm"
+                className="inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 px-4 py-2.5 text-sm gap-2 bg-slate-100 text-slate-900 hover:bg-white border border-slate-200/20"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF</span>

@@ -41,7 +41,7 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-[#0b0f17]/90 backdrop-blur-md border-b border-[#1e293b]/80 shadow-sm"
+          ? "bg-[#0b0f17]/95 border-b border-[#1e293b]/80"
           : "bg-transparent border-b border-transparent"
       )}
     >
@@ -52,7 +52,7 @@ export function Navbar() {
             href="/"
             className="group flex items-center gap-2 font-semibold text-gray-100 hover:text-white transition-colors"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-sky-400 group-hover:scale-125 transition-transform duration-200" />
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-600 bg-[#121824] text-xs font-bold tracking-[-0.04em] text-[#f3f1ec]">SR</span>
             <span className="text-base sm:text-lg tracking-tight font-medium">
               Srinivasa<span className="text-slate-400 font-normal">.dev</span>
             </span>
@@ -109,7 +109,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-[#0e1420] border-b border-[#1e293b] px-4 pt-2 pb-6 space-y-1 animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden bg-[#0e1420] border-b border-[#1e293b] px-4 pt-2 pb-6 space-y-1">
           <div className="pt-2 pb-3 space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
