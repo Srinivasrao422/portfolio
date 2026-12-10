@@ -488,6 +488,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: "Consolidated Score: 50%",
     description:
       "12-week NPTEL course on Industrial Internet of Things, cyber-physical systems, and Industry 4.0 standards.",
+    imageSrc: "/certificates/nptel-industry-4-iot.svg",
   },
   {
     id: "smartbridge-ai-bfsi",
@@ -497,6 +498,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     duration: "2 months / 120 hours",
     description:
       "Virtual internship focused on AI specialization applications in Banking, Financial Services, and Insurance.",
+    imageSrc: "/certificates/smartbridge-ai-specialist-bfsi.svg",
   },
   {
     id: "aws-prompt-engineering",
@@ -505,6 +507,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     completionDate: "November 10, 2026",
     description:
       "AWS course on foundational prompt engineering techniques, LLM interaction patterns, and generative AI practices.",
+    imageSrc: "/certificates/aws-prompt-engineering.svg",
   },
   {
     id: "apssdc-quantum",
@@ -513,5 +516,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     period: "February 16–20, 2026",
     description:
       "Skill development program on quantum computing concepts, qubits, and quantum circuit foundations.",
+    imageSrc: "/certificates/apssdc-quantum-computing.svg",
   },
 ];

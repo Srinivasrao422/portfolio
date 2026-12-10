@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#ffffff; font-family:Arial, sans-serif;">
+  <!-- Green Outer Corner Border Frame -->
+  <rect x="15" y="15" width="970" height="650" fill="none" stroke="#16a34a" stroke-width="2" />
+  <g fill="#16a34a">
+    <rect x="10" y="10" width="25" height="6" />
+    <rect x="10" y="10" width="6" height="25" />
+    <rect x="965" y="10" width="25" height="6" />
+    <rect x="984" y="10" width="6" height="25" />
+    <rect x="10" y="664" width="25" height="6" />
+    <rect x="10" y="645" width="6" height="25" />
+    <rect x="965" y="664" width="25" height="6" />
+    <rect x="984" y="645" width="6" height="25" />
+  </g>
+
+  <!-- Top Seals & Logos -->
+  <!-- Left: Govt Logo Emblem -->
+  <g transform="translate(60, 45)">
+    <circle cx="30" cy="30" r="26" fill="none" stroke="#15803d" stroke-width="2" />
+    <polygon points="30,12 40,42 20,42" fill="#15803d" />
+  </g>
+
+  <!-- Right: Skill AP APSSDC Logo -->
+  <g transform="translate(850, 45)">
+    <circle cx="30" cy="20" r="14" fill="#eab308" />
+    <text x="30" y="48" font-size="14" font-weight="900" fill="#15803d" text-anchor="middle">Skill AP</text>
+    <text x="30" y="62" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">APSSDC</text>
+  </g>
+
+  <!-- Header Text -->
+  <text x="500" y="70" font-size="24" font-weight="900" fill="#1e3a8a" text-anchor="middle" letter-spacing="1">ANDHRA PRADESH STATE</text>
+  <text x="500" y="98" font-size="24" font-weight="900" fill="#1e3a8a" text-anchor="middle" letter-spacing="1">SKILL DEVELOPMENT CORPORATION</text>
+  <text x="500" y="122" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle">(Department of Skills Development &amp; Training, Govt. of Andhra Pradesh)</text>
+
+  <!-- Certificate Number -->
+  <text x="500" y="152" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">Certificate No.: APSSDC/SH/2026-27/TIR/SESHADRI RAO GUDLAVALLERU ENGINEERING COLLEGE/2946186</text>
+
+  <!-- Medal Badge Graphic -->
+  <g transform="translate(500, 205)">
+    <circle cx="0" cy="0" r="18" fill="#eab308" stroke="#ca8a04" stroke-width="2" />
+    <polygon points="-8,16 0,28 8,16" fill="#eab308" />
+  </g>
+
+  <!-- Title: Certificate of Completion -->
+  <text x="500" y="275" font-family="'Brush Script MT', 'Times New Roman', serif" font-size="44" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Certificate of Completion</text>
+
+  <!-- Main Body Content -->
+  <text x="500" y="340" font-size="16" fill="#1e293b" text-anchor="middle">This is to certify that Mr./Ms./Mx. <tspan font-weight="bold" font-style="italic" text-decoration="underline" font-size="18">Kumbha Srinivasa Rao</tspan> of</text>
+
+  <text x="500" y="390" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle" text-decoration="underline">SESHADRI RAO GUDLAVALLERU ENGINEERING COLLEGE</text>
+  <text x="500" y="415" font-size="14" fill="#475569" text-anchor="middle">has successfully completed the course on</text>
+
+  <text x="320" y="470" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle" text-decoration="underline">Quantum Computing</text>
+  <text x="490" y="470" font-size="15" fill="#475569">held from</text>
+  <text x="630" y="470" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle" text-decoration="underline">16-Feb-2026</text>
+  <text x="735" y="470" font-size="15" fill="#475569">to</text>
+
+  <text x="180" y="520" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle" text-decoration="underline">20-Feb-2026</text>
+
+  <!-- Bottom Right Official Verified Signature Box -->
+  <g transform="translate(750, 530)">
+    <rect x="0" y="0" width="180" height="60" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+    <text x="10" y="20" font-size="10" font-family="monospace" fill="#16a34a">Signed by: ✔</text>
+    <text x="10" y="32" font-size="9" font-family="monospace" fill="#475569">D. RANCHAJ (Executive Director)</text>
+    <text x="10" y="44" font-size="9" font-family="monospace" fill="#475569">Timestamp: 2026-02-07 13:18:24</text>
+
+    <text x="90" y="85" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Executive Director</text>
+    <text x="90" y="102" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">APSSDC</text>
+  </g>
+</svg>
